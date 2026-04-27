@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Diamaint</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family: Arial;
+  background:#f5f5f5;
+  color:#333;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+.section{
+  padding:60px 0;
+}
+
+h1,h2{
+  color:#5b5785;
+}
+
+/* TOP NAV */
+.top-nav{
+  background:#eeeef6;
+  padding:12px 0;
+}
+
+.nav-box{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:28px;
+  color:#5b5785;
+  font-weight:bold;
+}
+
+.nav-links a{
+  margin:0 15px;
+  color:#5b5785;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.nav-socials a{
+  display:block;
+  color:#5b5785;
+  font-size:13px;
+  text-decoration:none;
+  margin:4px 0;
+}
+
+/* MAIN INTRO */
+.intro{
+  background:white;
+  position:relative;
+  overflow:hidden;
+  padding:80px 0 120px;
+}
+
+.intro h1{
+  font-size:120px;
+  font-family: Georgia, serif;
+  color:#5b5785;
+}
+
+.intro-grid{
+  display:grid;
+  grid-template-columns:1fr 1.5fr 1fr;
+  align-items:center;
+  gap:30px;
+}
+
+.intro-left h3{
+  color:#9b98c0;
+  font-size:28px;
+  font-weight:normal;
+}
+
+.intro-center p{
+  font-size:14px;
+  line-height:1.8;
+  color:#777;
+  max-width:330px;
+  margin:20px 0;
+}
+
+.intro-btn{
+  background:#5b5785;
+  color:white;
+  padding:13px 28px;
+  border-radius:25px;
+  display:inline-block;
+  font-size:13px;
+  text-decoration:none;
+}
+
+.feather{
+  width:330px;
+  opacity:0.8;
+}
+
+.berries{
+  width:430px;
+  position:absolute;
+  right:80px;
+  bottom:20px;
+}
+
+.intro-small-text{
+  position:absolute;
+  left:100px;
+  bottom:90px;
+  width:280px;
+  color:#999;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.intro-natural{
+  position:absolute;
+  right:180px;
+  bottom:190px;
+  color:#9b98c0;
+  font-size:24px;
+  max-width:270px;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  position:relative;
+}
+
+.hero h1{
+  font-size:90px;
+}
+
+.btn{
+  background:#5b5785;
+  color:white;
+  padding:12px 25px;
+  display:inline-block;
+  margin-top:15px;
+}
+
+.hero-info-left,
+.hero-info-right{
+  position:absolute;
+  top:380px;
+  width:220px;
+  background:#eee;
+  padding:18px;
+  border-radius:15px;
+  text-align:left;
+  font-size:14px;
+}
+
+.hero-info-left{left:80px;}
+.hero-info-right{right:80px;}
+
+.hero-info-left h3,
+.hero-info-right h3{
+  color:#5b5785;
+  margin-bottom:10px;
+}
+
+.flower{
+  position:absolute;
+  left:-40px;
+  top:150px;
+  width:250px;
+  opacity:0.2;
+}
+
+.hero-img{
+  margin-top:40px;
+}
+
+.hero-img img{
+  width:350px;
+  border-radius:20px;
+}
+
+/* PRODUCTS */
+.products{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.card{
+  background:#eee;
+  padding:20px;
+  border-radius:15px;
+  flex:1;
+  text-align:center;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+
+.card p{
+  font-size:14px;
+  margin:10px 0;
+}
+
+/* STATS */
+.stats{
+  display:flex;
+  align-items:center;
+  gap:40px;
+}
+
+.stats img{
+  width:300px;
+  border-radius:50%;
+}
+
+/* USEFUL */
+.tips{
+  text-align:center;
+}
+
+.tips-title{
+  font-size:36px;
+  margin-bottom:50px;
+}
+
+.tips-cards{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.tip-card{
+  width:220px;
+  background:#eee;
+  padding:25px;
+  border-radius:8px;
+  text-align:left;
+}
+
+.tip-card h4{
+  font-size:12px;
+  color:#999;
+  text-transform:uppercase;
+}
+
+.tip-card h3{
+  color:#5b5785;
+  font-size:17px;
+  margin:12px 0;
+}
+
+.tip-card p{
+  font-size:14px;
+  color:#666;
+}
+
+.tip-card span{
+  display:inline-block;
+  margin-top:20px;
+  color:#5b5785;
+  font-size:13px;
+}
+
+/* AUTHORS */
+.authors{
+  display:flex;
+  align-items:center;
+  gap:50px;
+}
+
+.authors-text{
+  flex:1;
+}
+
+.authors-text h2{
+  font-size:38px;
+  margin-bottom:20px;
+}
+
+.authors-text h4{
+  color:#5b5785;
+  margin-bottom:15px;
+}
+
+.authors-text p{
+  font-size:14px;
+  line-height:1.6;
+}
+
+.quote{
+  margin:25px 0;
+  font-style:italic;
+  color:#555;
+}
+
+.authors-gallery{
+  display:flex;
+  gap:15px;
+  margin-top:20px;
+}
+
+.authors-gallery img{
+  width:80px;
+  height:60px;
+  object-fit:cover;
+}
+
+.authors-img img{
+  width:380px;
+  height:360px;
+  object-fit:cover;
+  border-radius:5px;
+}
+
+/* CONTACT */
+.contact{
+  background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover;
+  padding:100px 20px;
+  color:white;
+}
+
+.socials{
+  margin-top:20px;
+}
+
+.socials a{
+  display:inline-block;
+  margin-right:15px;
+  color:white;
+  font-size:22px;
+  transition:0.3s;
+}
+
+.socials a:hover{
+  color:#5b5785;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NEW TOP HERO -->
+<div class="top-nav">
+  <div class="container nav-box">
+    <div class="logo">D</div>
+
+    <div class="nav-links">
+      <a href="#">About</a>
+      <a href="#">Catalog</a>
+      <a href="#">Payment</a>
+      <a href="#">Delivery</a>
+    </div>
+
+    <div class="nav-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+</div>
+
+<div class="intro">
+  <div class="container intro-grid">
+
+    <div class="intro-left">
+      <h3>Natural cosmetics<br>with Irish<br>touch</h3>
+    </div>
+
+    <div class="intro-center">
+      <h1>Diamaint</h1>
+      <p>
+        Diamaint is natural cosmetics inspired by Irish freshness.
+        Our products help your skin stay soft, clean and moisturized.
+      </p>
+      <p>
+        We use gentle ingredients for daily care and natural beauty.
+      </p>
+      <a class="intro-btn" href="#">Choose Product</a>
+    </div>
+
+    <div>
+      <img class="feather" src="https://planta-medica.uz/wp-content/uploads/2020/12/taraxacum_officinale.jpg">
+    </div>
+
+  </div>
+
+  <p class="intro-small-text">
+    Natural extracts and gentle formulas help protect your skin and keep it fresh every day.
+  </p>
+
+  <h3 class="intro-natural">
+    Diamaint — only natural ingredients
+  </h3>
+
+  <img class="berries" src="https://images.unsplash.com/photo-1498557850523-fd3d118b962e">
+</div>
+
+<div class="container">
+
+<!-- HERO -->
+<div class="section hero">
+
+<img src="images/flower.png" class="flower">
+
+<h1>Diamaint</h1>
+<p>Natural cosmetics with a touch of Ireland</p>
+<a class="btn">Choose Product</a>
+
+<div class="hero-info-left">
+  <h3>About Diamaint</h3>
+  <p>Diamaint cosmetics are made for gentle daily skin care and natural beauty.</p>
+</div>
+
+<div class="hero-info-right">
+  <h3>Why choose us?</h3>
+  <p>Our products help keep your skin fresh, soft and moisturized every day.</p>
+</div>
+
+<div class="hero-img">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZmpm3ytXuX75b7J97M_XyHxhZMvzy_3wD3w&s">
+</div>
+
+</div>
+
+<!-- PRODUCTS -->
+<div class="section">
+<h2>Choose your product</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be">
+<h3>Moisturizing mousse</h3>
+<p>Light cleansing mousse for daily hydration.</p>
+<p><b>$27.50</b></p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b">
+<h3>Moisturizing mask</h3>
+<p>Nourishing mask for soft and smooth skin.</p>
+<p><b>$39.00</b></p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1612817288484-6f916006741a">
+<h3>Face gel</h3>
+<p>Gentle gel for fresh and clean skin.</p>
+<p><b>$16.50</b></p>
+</div>
+
+</div>
+</div>
+
+<!-- OFFERS -->
+<div class="section">
+<h2>Offers</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZmpm3ytXuX75b7J97M_XyHxhZMvzy_3wD3w&s">
+<h3>Discount 5%</h3>
+<p>Buy cream + mask and get 5% off.</p>
+<p><b>$55.10</b></p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc">
+<h3>Discount 10%</h3>
+<p>Buy gel + skincare set and get 10% off.</p>
+<p><b>$39.60</b></p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd">
+<h3>Discount 20%</h3>
+<p>Full set with 20% discount.</p>
+<p><b>$75.20</b></p>
+</div>
+
+</div>
+</div>
+
+<!-- STATS -->
+<div class="section stats">
+<img src="https://ir.ozone.ru/s3/multimedia-1-k/c400/7070232368.jpg">
+
+<div>
+<h2>6800 women</h2>
+<p>Tested and satisfied</p>
+<p style="margin-top:10px; max-width:300px;">
+Our customers trust Diamaint for natural ingredients, visible results, and daily skin care comfort.
+</p>
+</div>
+</div>
+
+<!-- USEFUL TO KNOW -->
+<div class="section tips">
+<h2 class="tips-title">Useful to know</h2>
+
+<div class="tips-cards">
+
+<div class="tip-card">
+<h4>Advice</h4>
+<h3>How to choose cream</h3>
+<p>Choose skincare products according to your skin type and daily routine.</p>
+<span>— read</span>
+</div>
+
+<div class="tip-card">
+<h4>Advice</h4>
+<h3>How to add glow</h3>
+<p>Hydrating masks and natural oils help your skin look fresh and radiant.</p>
+<span>— read</span>
+</div>
+
+<div class="tip-card">
+<h4>Advice</h4>
+<h3>Know your skin type</h3>
+<p>Understanding your skin type helps you choose the right cosmetic care.</p>
+<span>— read</span>
+</div>
+
+<div class="tip-card">
+<h4>Advice</h4>
+<h3>How to use skincare</h3>
+<p>Apply products step by step to get better and more visible results.</p>
+<span>— read</span>
+</div>
+
+</div>
+</div>
+
+<!-- AUTHORS -->
+<div class="section authors">
+
+<div class="authors-text">
+<h2>Authors & Ideologists</h2>
+<h4>Maria Shelestova</h4>
+
+<p>
+Maria is a skincare specialist who studies natural cosmetics and gentle daily care.
+She believes beauty starts with healthy skin and simple routines.
+</p>
+
+<p class="quote">
+“ Our goal is to create natural skincare products that help people feel confident,
+fresh and comfortable every day. ”
+</p>
+
+<div class="authors-gallery">
+<img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e">
+<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348">
+<img src="https://images.unsplash.com/photo-1612817288484-6f916006741a">
+</div>
+</div>
+
+<div class="authors-img">
+<img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e">
+</div>
+
+</div>
+
+</div>
+
+<!-- CONTACT -->
+<div class="contact">
+<div class="container">
+<h2>Contacts</h2>
+<p>+998 99 224 08 48</p>
+<p>Qurbanov Ruslan</p>
+
+<div class="socials">
+  <a href="#"><i class="fab fa-facebook-f"></i></a>
+  <a href="#"><i class="fab fa-instagram"></i></a>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
